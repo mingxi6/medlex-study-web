@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b46">
+  <meta name="description" content="按医学英语课件章节背词、做题、复习错题。">
+  <title>医学英语课件词库 · MedLex</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到练习区</a>
+  <div id="app-top" tabindex="-1"></div>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="学习导航">
+      <div class="brand"><span class="brand-symbol" aria-hidden="true">✳</span><div><strong>MedLex</strong><small>医学英语课件词库</small></div></div>
+      <div class="sidebar-note"><span class="eyebrow">SOURCE LIBRARY</span><strong id="source-count">129 页课件</strong><span>每个术语都能回查来源</span></div>
+      <nav class="mode-nav" aria-label="学习模式">
+        <button data-view="memory" class="nav-button active"><span>01</span> 记忆模式</button>
+        <button data-view="quiz" class="nav-button"><span>02</span> 选择练习</button>
+        <button data-view="wrong" class="nav-button"><span>03</span> 错题回看 <b id="wrong-count">0</b></button>
+        <button data-view="library" class="nav-button"><span>04</span> 全部单词</button>
+        <button data-view="sources" class="nav-button"><span>05</span> 课件原页</button>
+        <button data-view="translate" class="nav-button"><span>06</span> 词条翻译</button>
+        <button data-view="documents" class="nav-button"><span>07</span> 全文翻译</button>
+      </nav>
+      <div class="sidebar-footer">学习记录仅保存在当前浏览器。<button id="export-progress" class="text-button">导出记录</button></div>
+    </aside>
+
+    <main id="main" class="main-content">
+      <header class="topbar"><div class="topbar-left"><span class="live-dot"></span> 课件逐页核对词库</div><button id="mobile-nav" class="mobile-nav" aria-label="打开导航">☰</button><span class="topbar-date">医学英语 · 考前练习</span></header>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-heading"><span class="eyebrow">MEDICAL ENGLISH / STUDY DESK</span><h1 id="hero-title">课件与 Word 内容，<br><em>随时打开练习。</em></h1><p>按章节做选择题和填空题，逐题查看翻译与解析。错题会自动保存，记忆模式会安排复习。</p></div>
+        <div class="hero-stats"><div><strong id="total-cards">—</strong><span>词条</span></div><div><strong id="learned-count">0</strong><span>已掌握</span></div><div><strong id="due-count">0</strong><span>待复习</span></div></div>
+      </section>
+
+      <section class="control-strip" aria-label="题库筛选">
+        <div><label for="chapter-select">选择章节</label><select id="chapter-select"><option value="all">全部章节</option></select></div>
+        <div id="direction-control"><label for="direction-select">练习方向</label><select id="direction-select"><option value="en-zh">英文 → 中文</option><option value="zh-en">中文 → 英文</option><option value="mixed">混合</option></select></div>
+        <div class="scope-indicator"><span>当前范围</span><strong id="scope-count">— 词</strong></div>
+      </section>
+
+      <section id="content" aria-live="polite"></section>
+      <footer class="main-footer"><span>原文与自编选项已区分 · 课件和 Word 原文可回查</span><button id="reset-progress" class="text-button">清除本机学习记录</button></footer>
+    </main>
+  </div>
+  <noscript>请开启 JavaScript 以使用记忆模式和错题记录。</noscript>
+</body>
+</html>
